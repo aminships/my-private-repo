@@ -1,0 +1,70 @@
+name: Bug report
+description: Report a problem with a node, the tunnel, or the scripts.
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste private keys, UUIDs, live `vless://` links, or unredacted
+        `.node-state/` or `/var/lib/vpn-slots/` contents. Redact hostnames and
+        exit IPs if needed.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the problem and include the exact error text.
+      placeholder: After a Codespace restart, the JP slot stays FAIL_CLOSED...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected component
+      multiple: true
+      options:
+        - Direct node
+        - Country slot
+        - srv.us tunnel
+        - Xray ingress/routing
+        - Slot engine/prober
+        - Supervision and auto-start
+        - Verification script
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      value: |
+        - Commit:
+        - Codespace region:
+        - `xray version`:
+        - Public URL or hostname (redact if needed):
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Output of `make status`, `make logs`, and `make verify`. Redact secrets.
+      render: shell
+    validations:
+      required: false

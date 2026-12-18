@@ -1,0 +1,31 @@
+# Local node state: keys, UUIDs, WebSocket paths, configs and logs.
+.node-state/
+
+# Runtime artifacts
+*.log
+__pycache__/
+*.py[cod]
+
+# Local environment and editor noise
+.env
+.env.*
+.DS_Store
+.idea/
+.vscode/
+
+# Generated handoff links
+ALL-LINKS.txt
+ENHANCED-LINKS.txt
+ENHANCED-LINKS.json
+ENHANCED-PUBLIC-LINKS.txt
+
+# Per-provider public link artifacts (contain UUIDs; never commit)
+/srvus-links.txt
+/cloudflared-links.txt
+/tunnlgg-links.txt
+/ALL-PUBLIC-LINKS.txt
+/metadata.json
+
+# Private operator-only subscription URLs (contain persisted view tokens)
+/SUBSCRIPTION-URL.txt
+/subscription-tokens.json
